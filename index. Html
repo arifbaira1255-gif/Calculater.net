@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator.net - Free Online Calculators for Finance, Health, Math</title>
+    <meta name="description" content="Free online calculators for finance, health, math, date & time. Fast, accurate calculations for mortgage, BMI, age, scientific, and 100+ other calculators.">
+    <meta name="keywords" content="calculator, financial calculator, mortgage calculator, BMI calculator, age calculator, scientific calculator, math calculator">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://calculator.net">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --success: #4ade80;
+            --gradient: linear-gradient(135deg, #4361ee, #7209b7);
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-categories {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-categories a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .nav-categories a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr 300px;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Sidebars */
+        .sidebar {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .sidebar-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 0.5rem;
+        }
+
+        .calculator-list {
+            list-style: none;
+        }
+
+        .calculator-list li {
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .calculator-list a {
+            color: var(--dark);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .calculator-list a:hover {
+            color: var(--primary);
+        }
+
+        /* Calculator */
+        .calculator-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .calculator-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .input-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .input-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .date-input {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+        }
+
+        .date-input h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .date-input label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .date-selectors {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        select, input {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            flex: 1;
+        }
+
+        .calculate-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            display: block;
+            margin: 1.5rem auto;
+            transition: transform 0.3s;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-section {
+            background: var(--light);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .result-item {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: var(--border-radius);
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Ads */
+        .ad-unit {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            border: 2px dashed #ddd;
+        }
+
+        .ad-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .ad-placeholder {
+            height: 250px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #b0b7c3;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid #374151;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="#" class="logo">Calculator<span>.net</span></a>
+                <nav class="nav-categories">
+                    <a href="#">All Calculators</a>
+                    <a href="#">Financial</a>
+                    <a href="#">Health</a>
+                    <a href="#">Math</a>
+                    <a href="#">Date & Time</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <div class="sidebar">
+                <h3 class="sidebar-title">Financial Calculators</h3>
+                <ul class="calculator-list">
+                    <li><a href="#">Mortgage Calculator</a></li>
+                    <li><a href="#">Loan Calculator</a></li>
+                    <li><a href="#">Interest Calculator</a></li>
+                    <li><a href="#">Investment Calculator</a></li>
+                    <li><a href="#">Retirement Calculator</a></li>
+                </ul>
+
+                <h3 class="sidebar-title">Health Calculators</h3>
+                <ul class="calculator-list">
+                    <li><a href="#">BMI Calculator</a></li>
+                    <li><a href="#">Calorie Calculator</a></li>
+                    <li><a href="#">Body Fat Calculator</a></li>
+                    <li><a href="#">BMR Calculator</a></li>
+                    <li><a href="#">Ideal Weight Calculator</a></li>
+                </ul>
+
+                <!-- Ad Unit 1 -->
+                <div class="ad-unit">
+                    <div class="ad-label">Advertisement</div>
+                    <div class="ad-placeholder" id="ad-unit-1">
+                        Ad Unit 1 (300x250)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Calculator -->
+            <div class="calculator-container">
+                <h1 class="calculator-title">Age Calculator</h1>
+                <p>Calculate your exact age in years, months, weeks, days, hours, minutes, and seconds.</p>
+                
+                <div class="input-section">
+                    <div class="date-input">
+                        <h3>Date of Birth</h3>
+                        <label>Month</label>
+                        <select id="birth-month">
+                            <option value="0">January</option>
+                            <option value="1">February</option>
+                            <option value="2">March</option>
+                            <option value="3">April</option>
+                            <option value="4">May</option>
+                            <option value="5">June</option>
+                            <option value="6">July</option>
+                            <option value="7">August</option>
+                            <option value="8">September</option>
+                            <option value="9" selected>October</option>
+                            <option value="10">November</option>
+                            <option value="11">December</option>
+                        </select>
+                        
+                        <label>Day</label>
+                        <input type="number" id="birth-day" min="1" max="31" value="15">
+                        
+                        <label>Year</label>
+                        <input type="number" id="birth-year" min="1900" max="2030" value="1990">
+                    </div>
+                    
+                    <div class="date-input">
+                        <h3>Age at the Date of</h3>
+                        <label>Month</label>
+                        <select id="current-month">
+                            <option value="0">January</option>
+                            <option value="1">February</option>
+                            <option value="2">March</option>
+                            <option value="3">April</option>
+                            <option value="4">May</option>
+                            <option value="5">June</option>
+                            <option value="6">July</option>
+                            <option value="7">August</option>
+                            <option value="8">September</option>
+                            <option value="9" selected>October</option>
+                            <option value="10">November</option>
+                            <option value="11">December</option>
+                        </select>
+                        
+                        <label>Day</label>
+                        <input type="number" id="current-day" min="1" max="31" value="4">
+                        
+                        <label>Year</label>
+                        <input type="number" id="current-year" min="1900" max="2030" value="2025">
+                    </div>
+                </div>
+                
+                <button class="calculate-btn" id="calculate-btn">Calculate Age</button>
+                
+                <div class="result-section">
+                    <h3>Your Age</h3>
+                    <div class="result-grid" id="result-grid">
+                        <!-- Results will appear here -->
+                    </div>
+                </div>
+
+                <!-- Ad Unit 2 -->
+                <div class="ad-unit">
+                    <div class="ad-label">Advertisement</div>
+                    <div class="ad-placeholder" id="ad-unit-2">
+                        Ad Unit 2 (728x90)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="sidebar">
+                <h3 class="sidebar-title">Math Calculators</h3>
+                <ul class="calculator-list">
+                    <li><a href="#">Scientific Calculator</a></li>
+                    <li><a href="#">Percentage Calculator</a></li>
+                    <li><a href="#">Fraction Calculator</a></li>
+                    <li><a href="#">Algebra Calculator</a></li>
+                    <li><a href="#">Geometry Calculator</a></li>
+                </ul>
+
+                <h3 class="sidebar-title">Date & Time</h3>
+                <ul class="calculator-list">
+                    <li><a href="#">Date Calculator</a></li>
+                    <li><a href="#">Time Calculator</a></li>
+                    <li><a href="#">Day Counter</a></li>
+                    <li><a href="#">Time Zone Converter</a></li>
+                    <li><a href="#">Age Calculator</a></li>
+                </ul>
+
+                <!-- Ad Unit 3 -->
+                <div class="ad-unit">
+                    <div class="ad-label">Advertisement</div>
+                    <div class="ad-placeholder" id="ad-unit-3">
+                        Ad Unit 3 (300x600)
+                    </div>
+                </div>
+
+                <!-- Ad Unit 4 -->
+                <div class="ad-unit">
+                    <div class="ad-label">Advertisement</div>
+                    <div class="ad-placeholder" id="ad-unit-4">
+                        Ad Unit 4 (300x250)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Calculator Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Financial Calculators</a></li>
+                        <li><a href="#">Health Calculators</a></li>
+                        <li><a href="#">Math Calculators</a></li>
+                        <li><a href="#">Date & Time Calculators</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Popular Calculators</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Mortgage Calculator</a></li>
+                        <li><a href="#">BMI Calculator</a></li>
+                        <li><a href="#">Age Calculator</a></li>
+                        <li><a href="#">Scientific Calculator</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Calculator.net. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fast loading - minimal JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const calculateBtn = document.getElementById('calculate-btn');
+            const resultGrid = document.getElementById('result-grid');
+            
+            // Set current date as default
+            const today = new Date();
+            document.getElementById('current-month').value = today.getMonth();
+            document.getElementById('current-day').value = today.getDate();
+            document.getElementById('current-year').value = today.getFullYear();
+            
+            // Calculate age on page load
+            calculateAge();
+            
+            calculateBtn.addEventListener('click', calculateAge);
+            
+            function calculateAge() {
+                // Get input values
+                const birthMonth = parseInt(document.getElementById('birth-month').value);
+                const birthDay = parseInt(document.getElementById('birth-day').value);
+                const birthYear = parseInt(document.getElementById('birth-year').value);
+                
+                const currentMonth = parseInt(document.getElementById('current-month').value);
+                const currentDay = parseInt(document.getElementById('current-day').value);
+                const currentYear = parseInt(document.getElementById('current-year').value);
+                
+                // Create date objects
+                const birthDate = new Date(birthYear, birthMonth, birthDay);
+                const currentDate = new Date(currentYear, currentMonth, currentDay);
+                
+                // Validate dates
+                if (isNaN(birthDate.getTime()) || isNaN(currentDate.getTime())) {
+                    alert('Please enter valid dates');
+                    return;
+                }
+                
+                if (birthDate > currentDate) {
+                    alert('Birth date cannot be in the future');
+                    return;
+                }
+                
+                // Calculate age
+                let years = currentDate.getFullYear() - birthDate.getFullYear();
+                let months = currentDate.getMonth() - birthDate.getMonth();
+                let days = currentDate.getDate() - birthDate.getDate();
+                
+                if (days < 0) {
+                    months--;
+                    const prevMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 0);
+                    days += prevMonth.getDate();
+                }
+                
+                if (months < 0) {
+                    years--;
+                    months += 12;
+                }
+                
+                // Calculate total days
+                const timeDiff = currentDate - birthDate;
+                const totalDays = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+                
+                // Calculate other units
+                const weeks = Math.floor(totalDays / 7);
+                const hours = totalDays * 24;
+                const minutes = hours * 60;
+                const seconds = minutes * 60;
+                
+                // Display results
+                resultGrid.innerHTML = `
+                    <div class="result-item">
+                        <div class="result-value">${years}</div>
+                        <div>Years</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value">${months}</div>
+                        <div>Months</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value">${weeks}</div>
+                        <div>Weeks</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value">${totalDays}</div>
+                        <div>Days</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value">${hours.toLocaleString()}</div>
+                        <div>Hours</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value">${minutes.toLocaleString()}</div>
+                        <div>Minutes</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value">${seconds.toLocaleString()}</div>
+                        <div>Seconds</div>
+                    </div>
+                `;
+            }
+        });
+
+        // Ad loading simulation (replace with actual ad code)
+        function loadAds() {
+            // Simulate ad loading
+            setTimeout(() => {
+                document.getElementById('ad-unit-1').innerHTML = 'AdSense Ad 1 Loaded';
+                document.getElementById('ad-unit-2').innerHTML = 'AdSense Ad 2 Loaded';
+                document.getElementById('ad-unit-3').innerHTML = 'AdSense Ad 3 Loaded';
+                document.getElementById('ad-unit-4').innerHTML = 'AdSense Ad 4 Loaded';
+            }, 1000);
+        }
+
+        // Load ads after page content
+        window.addEventListener('load', loadAds);
+    </script>
+
+    <!-- Schema.org structured data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Calculator.net",
+        "description": "Free online calculators for finance, health, math, and date calculations",
+        "url": "https://calculator.net",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+</body>
+</html>
